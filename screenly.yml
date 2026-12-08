@@ -43,6 +43,12 @@ settings:
     optional: true
     help_text: |
       Override the default timezone with a supported timezone identifier (e.g., Europe/London, America/New_York).
+  sentry_dsn:
+    type: secret
+    title: Sentry Client Key
+    optional: true
+    is_global: true
+    help_text: Sentry Client Key from Sentry SDK for error capturing.
   tag_manager_id:
     type: string
     default_value: GTM-P98SPZ9Z

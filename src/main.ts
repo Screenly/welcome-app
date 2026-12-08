@@ -10,6 +10,7 @@ import {
   isLightColor,
   setupBrandingLogo,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
 } from '@screenly/edge-apps'
 import init from './app'
@@ -80,6 +81,7 @@ async function setupLogo() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  setupSentry('welcome-app')
   setupErrorHandling()
 
   const { primary } = setupTheme()
