@@ -45,10 +45,11 @@ settings:
       Override the default timezone with a supported timezone identifier (e.g., Europe/London, America/New_York).
   sentry_dsn:
     type: secret
-    title: Sentry Client Key
+    title: Sentry DSN
     optional: true
     is_global: true
-    help_text: Sentry Client Key from Sentry SDK for error capturing.
+    help_text: |
+      Enter your Sentry DSN to enable error tracking and monitoring.
   tag_manager_id:
     type: string
     default_value: GTM-P98SPZ9Z
