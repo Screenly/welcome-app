@@ -3,6 +3,7 @@ import './css/style.css'
 // Side-effect import: registers <auto-scaler> as a custom element
 import '@screenly/edge-apps/components'
 import {
+  getSetting,
   formatLocalizedDate,
   formatTime,
   getLocale,
@@ -81,7 +82,11 @@ async function setupLogo() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  setupSentry('welcome-app')
+  // The manifest documents enable_analytics as the switch for Sentry, and
+  // setupSentry() in @screenly/edge-apps doesn't read it yet.
+  if (getSetting<string>('enable_analytics') !== 'false') {
+    setupSentry('welcome-app')
+  }
   setupErrorHandling()
 
   const { primary } = setupTheme()
